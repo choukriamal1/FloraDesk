@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>FloraDesk</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        <style type="text/tailwindcss">
+        @theme {
+            --font-poppins: "Poppins", sans-serif;
+        }
+        </style>
+        
+        <script type="module" src="js/main.js" defer></script>
+        
+        <link rel="icon" href="images/favicon.jpg">        
+        
+    </head>
+
+    <body class="font-poppins">
+        <header class="sticky px-3 flex top-0 z-10 gap-2 border border-b-blue-100 bg-amber-100 ">
+            <img src="images/favicon.jpg" alt="logo de la page contient indication météo et plante" class="w-18 h-18">
+            <div class="w-60 py-4">
+                <p class=" text-xl text-cyan-800">FloraDesk</p>
+                <p class=" text-sm text-emerald-900 ">Gestion des plantes</p>
+            </div>
+        </header>
+        
+        <main class="px-12">
+        <section class=" flex flex-row flex-wrap gap-5 py-5 items-center" aria-label="Indicateurs des plantes">
+            <div class="flex flex-1 flex-col justify-center items-center bg-amber-100 rounded-2xl border border-blue-100 shadow py-4">
+                <h2 class="flex justify-center  text-cyan-800">Nombre de plantes</h2>
+                <p id=kpiStock>0</p>
+            </div>
+            <div class="flex flex-1 flex-col justify-center items-center bg-amber-100 rounded-2xl border border-blue-100 shadow py-4">
+                <p class="flex justify-center text-cyan-800">Quantité totale</p>
+                <p id="kpiUnits">0</p>
+            </div>
+            <div class="flex flex-1 flex-col justify-center items-center bg-amber-100 rounded-2xl border border-blue-100 shadow py-4">
+                <p class="flex justify-center  text-cyan-800">Valeur totale</p>
+                <p id="KpiDh">0</p>
+            </div>
+        </section>
+
+        <section class="flex flex-col justify-center items-center bg-amber-100 rounded-2xl border border-blue-100 shadow w-full p-4">
+            <div class="flex flex-wrap flex-row items-center gap-3 justify-between">
+                <img src="images/Weather app icon.jpg" class="w-10 h-10" alt="icon meteo">
+                <p>Météo</p>
+                <p id="villeName"></p>
+                <input id="searchVille" type="text" placeholder="Recherche selon la ville" class=" rounded-xl border border-emerald-900 bg-blue-200 px-4 py-2 text-sm placeholder-slate-500 font-poppins">
+            </div>
+            <ul class="flex flex-row justify-evenly gap-12">
+                    <li>Température</li>
+                    <li>Vent</li>
+                    <li>Précipitations</li>
+                    <li>Conseil</li>
+            </ul>
+        </section>
+        </main>
+    </body>
+</html>
