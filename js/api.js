@@ -22,8 +22,22 @@ export async function getData(){
         throw error;
     }
 }
+const meteoAPI= ("https://api.open-meteo.com/v1/forecast?latitude=33.5731&longitude=-7.5898&current=temperature_2m,relative_humidity_2m,wind_speed_10m&hourly=temperature_2m,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Africa/Casablanca&forecast_days=7")
+export async function dataMeteo(){
+    try{
+        const response = await fetch(meteoAPI);
+        const datameteo = await response.json();
+        console.log(datameteo)
+        return datameteo;
+    }
+    catch(error){
+        console.error(error);
+        throw error;
+    }
+} 
+ 
 // 404 signifie que la ressource demandée n'a pas été trouvée
-////getItem() signifie récupérer une donnée
+//getItem() signifie récupérer une donnée
 //localStorage stocke les données sous forme de texte (string)
 //parse, récupérer les données enregistrées dans localStorage et les transformer en tableau ou objet JavaScript.
 //Enregistrer les données dans localStorage puis les retourner
