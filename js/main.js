@@ -1,6 +1,6 @@
 import { affichermodal, cancelModal } from "./add.js";
 import {getData, dataMeteo} from "./api.js"
-import { searchPlant } from "./search.js";
+import { searchPlant, selectCategory } from "./search.js";
 import { affichage } from "./ui.js";
 
 affichermodal()
@@ -21,6 +21,7 @@ async function init(){
     try {
         tabPlants=await getData();
         searchPlant(tabPlants);
+        selectCategory(tabPlants);
         console.log("filtered done")
     }catch(error){
         console.error("Erreur de chargement",error);
