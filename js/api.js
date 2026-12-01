@@ -1,4 +1,3 @@
-
 export async function getData(){
     try{
         let plants=JSON.parse(localStorage.getItem("data"))
@@ -8,7 +7,7 @@ export async function getData(){
         }
         else //if  tableau est vide.
         {
-            const res=await fetch("plants.json/plants.json");
+            const res =await fetch("plants.json/plants.json");
             if(!res.ok){
                 throw new Error("Erreur de chargement : " + res.status);
             }
