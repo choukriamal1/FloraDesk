@@ -27,8 +27,8 @@
     </head>
 
     <body class="font-poppins">
-        <header class="sticky px-3 flex top-0 z-10 gap-2 border border-b-blue-100 bg-amber-100 ">
-            <img src="images/favicon.jpg" alt="logo de la page contient indication météo et plante" class="w-18 h-18">
+        <header class="sticky px-3 py-1 flex top-0 z-10 gap-2 border border-b-blue-100 bg-amber-100 ">
+            <img src="images/favicon.jpg" alt="logo de la page contient indication météo et plante" class="w-18 h-18 py-1">
             <div class="w-60 py-4">
                 <p class=" text-xl text-cyan-800">FloraDesk</p>
                 <p class=" text-sm text-emerald-900 ">Gestion des plantes</p>
@@ -50,21 +50,168 @@
                 <p id="KpiDh">0</p>
             </div>
         </section>
-
-        <section class="flex flex-col justify-center items-center bg-amber-100 rounded-2xl border border-blue-100 shadow w-full p-4">
-            <div class="flex flex-wrap flex-row items-center gap-3 justify-between">
-                <img src="images/Weather app icon.jpg" class="w-10 h-10" alt="icon meteo">
-                <p>Météo</p>
-                <p id="villeName"></p>
-                <input id="searchVille" type="text" placeholder="Recherche selon la ville" class=" rounded-xl border border-emerald-900 bg-blue-200 px-4 py-2 text-sm placeholder-slate-500 font-poppins">
+        <section class="w-full flex flex-col justify-center items-center">
+        <div class=" w-1/2 p-4  bg-amber-100 rounded-2xl border border-blue-100 shadow">
+            
+            <div class="flex flex-1 flex-wrap items-center gap-3 justify-between">
+                <div class="flex flex-1 flex-row justify-start shadow ">
+                    <img src="images/Weather app icon.jpg" class="w-16 h-16" alt="icon meteo">
+                    <p class="font-semibold py-6 text-shadow-green-700 text-xl">Météo</p>
+                </div>
+                <p class="flex flex-1 text-lg text-cyan-800">Conditions a <span id="villeName"></span></p>
+                <input id="searchVille" type="text" placeholder="Recherche selon la ville" class="flex flex-1 rounded-xl border border-emerald-900 bg-blue-200 px-4 py-2 text-sm placeholder-slate-500 font-poppins">
             </div>
-            <ul class="flex flex-row justify-evenly gap-12">
-                    <li>Température</li>
-                    <li>Vent</li>
-                    <li>Précipitations</li>
-                    <li>Conseil</li>
-            </ul>
+            <div id="meteoInfo" class="flex flex-col gap-4">
+                <div class="flex flex-wrap items-center justify-between gap-4 p-5">
+                        <p id="temperature" class="flex items-center gap-2 text-3xl font-bold text-emerald-900">0 °C</p>
+                        <p id="vent" class="flex items-center gap-2  font-semibold text-cyan-800">Vent</p>
+                        <p id="eau" class="flex items-center gap-2 font-semibold text-cyan-800">Précipitations</p>
+                        <div class="flex items-start gap-3 rounded-xl bg-green-100/60 p-3">
+                            <p id="conseil" class="font-semibold text-cyan-800">Conseil</p>
+                        </div>
+                </div>
+            </div>
+        </div>
         </section>
+
+        
+
+        <section>
+            
+            <div class="flex justify-between py-5">
+                <p>Liste des plantes</p>
+                <section>
+                    <button id="openModal" type="button" class="p-2 bg-cyan-800 text-white rounded-xl">Ajouter</button>
+                    <div id="modal" class="hidden fixed  inset-0  justify-center items-center bg-slate-950/50 p-6">
+                
+                <form id="formModal" class="flex flex-col justify-center bg-green-100/60 border border-blue-950  rounded-md gap-4 px-10">
+                    
+                    <div class="flex flex-col gap-1 ">
+                        <label class="text-xs font-bold text-slate-500 px-2">Nom</label>
+                        <input id="inputNumber" class="w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none" placeholder="Numéro">
+                    </div>
+                    
+                
+                    <div class="flex flex-col justify-start gap-1">
+                        <label class="text-xs font-bold text-slate-500 px-2">Exposition</label>
+                        <input id="inputName" class="w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none " placeholder="Name">
+                    </div>
+                    <div class="flex flex-col justify-start gap-1">
+                        <label class="text-xs font-bold text-slate-500 px-2">Prix (DH)</label>
+                        <input id="inputName" class="w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none " placeholder="Name">
+                    </div>
+
+                    <div class="flex flex-col justify-start gap-1 ">
+                        <label class="text-xs font-bold text-slate-500 px-2">Catégorie</label>
+                        <select id="inputCategory" class="w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none">
+                            <option value="" disabled selected >catégories</option>
+                            <option value="Aromatique">Aromatique</option>
+                            <option value="Plante d'intérieur">Plante d'intérieur</option>
+                            <option value="Arbre fruitier">Arbre fruitier</option>
+                            <option value="Succulente">Succulente</option>
+                            <option value="Plante ornementale">Plante ornementale</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-col justify-start gap-1">
+                        <label class="text-xs font-bold text-slate-500 px-2">Quantité</label>
+                        <input id="inputName" class="w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none " placeholder="Name">
+                    </div>
+
+                    <div class="flex flex-col justify-start gap-1 ">
+                        <label class="text-xs font-bold text-slate-500 px-2">Image (facultative)</label>
+                        <input id="inputLogo" class="w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none" placeholder= "Logo">
+                    </div>
+
+                    <p id="modalErreur" class="text-sm hidden text-red-700"></p> 
+
+                    <div class="flex gap-3 py-4">
+
+                        <button id="cancelModal"  type="button" class="w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none" >
+                                <span class="block text-sm font-semibold text-slate-200 cursor-pointer">Cancel</span>
+                        </button>
+                        <button id="ajoutModal" type="button" class="w-full rounded-xl border border-white/10 bg-cyan-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none" >
+                            <span class="block text-sm font-semibold text-slate-200 cursor-pointer">Ajouter</span>
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </section>
+    </div>
+            <div class="flex justify-between gap-3">
+                <input placeholder="Rechercher une plante"  class="flex flex-1 rounded-xl border border-emerald-900 bg-blue-200 px-4 py-2 text-sm placeholder-slate-500 font-poppins">
+                <select class="flex flex-1 rounded-xl border border-emerald-900 bg-green-100/60 font-poppins">
+                    <option value="Toutes">Toutes les catégories</option>
+                    <option value="Aromatique">Aromatique</option>
+                    <option value="Plante d'intérieur">Plante d'intérieur</option>
+                    <option value="Arbre fruitier">Arbre fruitier</option>
+                    <option value="Succulente">Succulente</option>
+                    <option value="Plante ornementale">Plante ornementale</option>
+                </select>
+                <select class="flex flex-1 rounded-xl border border-emerald-900 bg-green-100/60 font-poppins">
+                    <option>A-Z</option>
+                    <option>Z-A</option>
+                    <option value="">croissant</option>
+                    <option value="">décroissant</option>
+                    <option value="">quantité dans stock</option>
+                </select>
+            </div>
+
+            
+
+            </div>
+        </section>
+
+        <article class="m-4 bg-white rounded-xl border border-slate-200 shadow">
+            <img src="images/monstera.jpg" alt="Monstera" class="w-full h-40 ">
+
+            <div class="p-4 flex flex-col gap-2">
+                <div class="flex justify-between items-center">
+                    <p class="text-cyan-800">Monstera</p>
+                    <span class="rounded bg-red-100 px-2 text-xs text-red-700">Stock critique</span>
+                </div>
+
+                <p class="text-xs text-emerald-900">Plantes vertes</p>
+                <p class="text-sm text-emerald-900">Quantité : <strong>0</strong></p>
+                <p class="text-sm text-emerald-900">Prix : <strong>0 DH</strong></p>
+
+                <div class="flex  gap-2 items-center justify-between">
+                    <div class="flex px-6 py-1 gap-2 rounded-xl border border-red ">
+                        <button class="px-2 rounded-full border border-red text-xs text-red-700">-</button>
+                        <span>0</span>
+                        <button class="px-2 rounded-full border border-red text-xs text-green-700">+</button>
+                    </div>
+                    <div>
+                        <button class="flex-1 px-6  rounded-xl border border-emerald-900 py-2 text-xs">Modifier</button>
+                        <button class="flex-1 px-6 rounded-xl border border-red py-2 text-xs text-red-700">Supprimer</button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        
+
+            
+     
+
         </main>
+
+        <div id="loading" class="fixed inset-0 z-50 hidden flex-col items-center justify-center gap-4 bg-slate-950">
+            <div class="h-12 w-12 animate-spin rounded-full border-4 border-white/10 border-t-indigo-500"></div>
+            <p class="text-sm text-slate-300">Chargement des chaînes...</p>
+        </div>
+
+        <!-- Écran d'erreur : caché au départ -->
+        <div id="error" class=" fixed inset-0 z-50 hidden flex-col items-center justify-center gap-4 bg-slate-950/50 text-center">
+            <p ><img src="img/antenna-svgrepo-com.svg" class="w-20 h-20"  alt=""></p>
+            <p class="text-lg font-semibold text-white">Impossible de charger les chaînes</p>
+            <p class="text-sm text-slate-400">Vérifiez votre connexion internet.</p>
+            <button id="retry" type="button" class="rounded-xl bg-indigo-500 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-400">
+                Réessayer
+            </button>
+        </div>
+
     </body>
 </html>
