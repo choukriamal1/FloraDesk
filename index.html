@@ -81,65 +81,8 @@
             
             <div  class="flex justify-between py-5">
                 <h2 class="text-xl font-semibold text-cyan-800">Liste des plantes</h2>
-                <section>
-                    <button id="openModal" type="button" class="p-2 bg-cyan-800 text-white rounded-xl">Ajouter</button>
-                    <div id="modal" class="hidden fixed  inset-0  justify-center items-center bg-slate-950/50 p-6">
+                <button id="openModal" type="button" class="p-2 bg-cyan-800 text-white rounded-xl cursor-pointer">Ajouter</button>
                 
-                <form id="formModal" class="flex flex-col justify-center bg-green-100/60 border border-blue-950  rounded-md gap-4 px-10">
-                    
-                    <div class="flex flex-col gap-1 ">
-                        <label class="text-xs font-bold text-slate-500 px-2">Nom</label>
-                        <input id="inputNumber" class="w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none" placeholder="Numéro">
-                    </div>
-                    
-                
-                    <div class="flex flex-col justify-start gap-1">
-                        <label class="text-xs font-bold text-slate-500 px-2">Exposition</label>
-                        <input id="inputName" class="w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none " placeholder="Name">
-                    </div>
-                    <div class="flex flex-col justify-start gap-1">
-                        <label class="text-xs font-bold text-slate-500 px-2">Prix (DH)</label>
-                        <input id="inputName" class="w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none " placeholder="Name">
-                    </div>
-
-                    <div class="flex flex-col justify-start gap-1 ">
-                        <label class="text-xs font-bold text-slate-500 px-2">Catégorie</label>
-                        <select id="inputCategory" class="w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none">
-                            <option value="" disabled selected >catégories</option>
-                            <option value="Aromatique">Aromatique</option>
-                            <option value="Plante d'intérieur">Plante d'intérieur</option>
-                            <option value="Arbre fruitier">Arbre fruitier</option>
-                            <option value="Succulente">Succulente</option>
-                            <option value="Plante ornementale">Plante ornementale</option>
-                        </select>
-                    </div>
-
-                    <div class="flex flex-col justify-start gap-1">
-                        <label class="text-xs font-bold text-slate-500 px-2">Quantité</label>
-                        <input id="inputName" class="w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none " placeholder="Name">
-                    </div>
-
-                    <div class="flex flex-col justify-start gap-1 ">
-                        <label class="text-xs font-bold text-slate-500 px-2">Image (facultative)</label>
-                        <input id="inputLogo" class="w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none" placeholder= "Logo">
-                    </div>
-
-                    <p id="modalErreur" class="text-sm hidden text-red-700"></p> 
-
-                    <div class="flex gap-3 py-4">
-
-                        <button id="cancelModal"  type="button" class="w-full rounded-xl border border-white/10 bg-slate-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none" >
-                                <span class="block text-sm font-semibold text-slate-200 cursor-pointer">Cancel</span>
-                        </button>
-                        <button id="ajoutModal" type="button" class="w-full rounded-xl border border-white/10 bg-cyan-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 outline-none" >
-                            <span class="block text-sm font-semibold text-slate-200 cursor-pointer">Ajouter</span>
-                        </button>
-                    </div>
-
-                </form>
-
-            </div>
-        </section>
     </div>
             <div class="flex flex-col md:flex-row justify-between gap-3">
                 <input placeholder="Rechercher une plante"  class="flex flex-1 rounded-xl border border-emerald-900 bg-blue-200 px-4 py-2 text-sm placeholder-slate-500 font-poppins">
@@ -165,10 +108,68 @@
             </div>
         </section>
 
-        <article id="cards-plants" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 p-4 mt-4 bg-white rounded-xl border border-slate-200 shadow-xl"></article>
+        <article id="cards-plants" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 p-4 mt-4 bg-white rounded-xl border border-slate-200 shadow-xl">
 
-        
+        </article>
+             
+            <div id="modal" class="hidden fixed inset-0 z-50 p-6 justify-center items-center bg-slate-950/50 ">
+                
+                <form id="formModal" class="w-full py-8 max-w-2xl flex flex-col justify-center items-center bg-green-100/70 border border-blue-950  rounded-md ">
+                    <p class="text-cyan-800 font-semibold p-5">Ajouter une plante par ses propriété</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="flex flex-col gap-1 ">
+                            <label class="text-xs font-bold text-cyan-800 px-2">Nom</label>
+                            <input id="inputNumber" class="w-full rounded-xl border border-white/10 bg-white px-4 py-3 text-sm text-slate-200 placeholder-slate-500 " placeholder="Nom">
+                        </div>
+                    
+                
+                    <div class="flex flex-col justify-start gap-1">
+                        <label class="text-xs font-bold text-cyan-800 px-2">Exposition</label>
+                        <input id="inputName" class="w-full rounded-xl border border-white/10 bg-white px-4 py-3 text-sm text-slate-200 placeholder-slate-500 " placeholder="Exposition">
+                    </div>
+                    <div class="flex flex-col justify-start gap-1">
+                        <label class="text-xs font-bold text-cyan-800 px-2">Prix (DH)</label>
+                        <input id="inputName" class="w-full rounded-xl border border-white/10 bg-white px-4 py-3 text-sm text-slate-200 placeholder-slate-500 " placeholder="Prix">
+                    </div>
 
+                    <div class="flex flex-col justify-start gap-1 ">
+                        <label class="text-xs font-bold text-cyan-800 px-2">Catégorie</label>
+                        <select id="inputCategory" class="w-full object-contain rounded-xl border border-white/10 bg-white px-4 py-3 text-sm text-cyan-800 placeholder-slate-500">
+                            <option value="" disabled selected >catégories</option>
+                            <option value="Aromatique">Aromatique</option>
+                            <option value="Plante d'intérieur">Plante d'intérieur</option>
+                            <option value="Arbre fruitier">Arbre fruitier</option>
+                            <option value="Succulente">Succulente</option>
+                            <option value="Plante ornementale">Plante ornementale</option>
+                        </select>
+                    </div>
+
+                    <div class="flex flex-col justify-start gap-1">
+                        <label class="text-xs font-bold text-cyan-800 px-2">Quantité</label>
+                        <input id="inputName" class="w-full rounded-xl border border-white/10 bg-white px-4 py-3 text-sm text-slate-200 placeholder-slate-500 " placeholder="Quantité">
+                    </div>
+
+                    <div class="flex flex-col justify-start gap-1 ">
+                        <label class="text-xs font-bold text-cyan-800 px-2">Image (facultative)</label>
+                        <input id="inputLogo" class="w-full rounded-xl border border-white/10 bg-white px-4 py-3 text-sm text-slate-200 placeholder-slate-500 " placeholder= "Image">
+                    </div>
+
+                    <p id="modalErreur" class="text-sm hidden text-red-700"></p> 
+
+                    <div class="flex gap-3 py-4">
+
+                        <button id="cancelModal"  type="button" class="w-full rounded-xl border border-white/10 bg-white px-4 py-3 text-sm text-slate-200 placeholder-slate-500 " >
+                                <span class="block text-sm font-semibold text-cyan-800 cursor-pointer">Cancel</span>
+                        </button>
+                        <button id="ajoutModal" type="button" class="w-full rounded-xl border border-white/10 bg-cyan-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 " >
+                            <span class="block text-sm font-semibold text-slate-200 cursor-pointer">Ajouter</span>
+                        </button>
+                    </div>
+                </div>
+
+                </form>
+
+            </div>
             
      
 
@@ -188,6 +189,7 @@
                 Réessayer
             </button>
         </div>
+               
 
     </body>
 </html>
