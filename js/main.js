@@ -1,5 +1,9 @@
+import { affichermodal, cancelModal } from "./add.js";
 import {getData, dataMeteo} from "./api.js"
 import { affichage } from "./ui.js";
+
+affichermodal()
+cancelModal()
 
 
 affichage(await getData())
