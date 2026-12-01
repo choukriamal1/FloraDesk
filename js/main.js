@@ -8,6 +8,7 @@ cancelModal()
 
 affichage(await getData())
 const plants=await getData()
+
 console.log("data fetched")
 console.log(plants);
 
