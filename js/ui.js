@@ -1,6 +1,6 @@
 let cards=document.getElementById("cards-plants");
 export function affichage(plants){
-     cards.innerHTML ="";
+    cards.innerHTML ="";
     plants.forEach( (plant)=>{
         cards.innerHTML +=`
             <div data-id ="${plant.id}" class="flex flex-col rounded-2xl border border-slate-200 shadow-xl transition hover:shadow-md">

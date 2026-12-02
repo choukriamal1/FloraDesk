@@ -5,13 +5,15 @@ import { affichage } from "./ui.js";
 
 affichermodal()
 cancelModal()
+ 
+const data= JSON.parse(localStorage.getItem("data"))  || await getData();
+console.log(data)
+const plantes= data.plants;
+
+affichage(plantes);
 
 
-affichage(await getData())
-const plants=await getData()
 
-console.log("data fetched")
-console.log(plants);
 
 const meteo=await dataMeteo()
 console.log(meteo);
