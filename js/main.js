@@ -8,9 +8,13 @@ cancelModal()
  
 const data= JSON.parse(localStorage.getItem("data"))  || await getData();
 console.log(data)
-const plantes= data.plants;
+async function na() {
+
+    const plantes= await getData();
 
 affichage(plantes);
+}
+na();
 
 
 

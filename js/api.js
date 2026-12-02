@@ -5,7 +5,7 @@ export async function getData() {
             throw new Error("Erreur de chargement : " + res.status);
         }
         const data = await res.json();
-        // localStorage.setItem("data", JSON.stringify(data))
+        localStorage.setItem("data", JSON.stringify(data))
         console.log(data)
         return data.plants;
     } catch (error) {
