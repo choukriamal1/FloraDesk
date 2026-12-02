@@ -115,21 +115,25 @@
             <div id="modal" class="hidden fixed inset-0 z-50 p-6 justify-center items-center bg-slate-950/50 ">
                 
                 <form id="formModal" class="w-full py-8 max-w-2xl flex flex-col justify-center items-center bg-green-100/70 border border-blue-950  rounded-md ">
-                    <p class="text-cyan-800 font-semibold p-5">Ajouter une plante par ses propriété</p>
+                    <div class="flex flex-row justify-center items-center  gap-2 bg-white lg:rounded-2xl md:rounded-2xl h-14 lg:px-3  md:px-3  mb-3">
+                        <img src="images/Cozy Reminders App Icon.jpg" class="h-14 w-14 rounded-lg ">
+                        <p class="text-cyan-800 font-semibold">Ajouter une plante par ses propriété</p>
+                    </div>
+                    
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="flex flex-col gap-1 ">
                             <label class="text-xs font-bold text-cyan-800 px-2">Nom</label>
-                            <input id="inputNumber" class="w-full rounded-xl border border-white/10 bg-white px-4 py-3 text-sm text-slate-200 placeholder-slate-500 " placeholder="Nom">
+                            <input id="inputName" class="w-full rounded-xl border border-white/10 bg-white px-4 py-3 text-sm  placeholder-slate-500 " placeholder="Nom">
                         </div>
                     
                 
                     <div class="flex flex-col justify-start gap-1">
                         <label class="text-xs font-bold text-cyan-800 px-2">Exposition</label>
-                        <input id="inputName" class="w-full rounded-xl border border-white/10 bg-white px-4 py-3 text-sm text-slate-200 placeholder-slate-500 " placeholder="Exposition">
+                        <input id="inputExpo" class="w-full rounded-xl border border-white/10 bg-white px-4 py-3 text-sm  placeholder-slate-500 " placeholder="Exposition">
                     </div>
                     <div class="flex flex-col justify-start gap-1">
                         <label class="text-xs font-bold text-cyan-800 px-2">Prix (DH)</label>
-                        <input id="inputName" class="w-full rounded-xl border border-white/10 bg-white px-4 py-3 text-sm text-slate-200 placeholder-slate-500 " placeholder="Prix">
+                        <input id="inputPrix" class="w-full rounded-xl border border-white/10 bg-white px-4 py-3 text-sm  placeholder-slate-500 " placeholder="Prix">
                     </div>
 
                     <div class="flex flex-col justify-start gap-1 ">
@@ -146,12 +150,12 @@
 
                     <div class="flex flex-col justify-start gap-1">
                         <label class="text-xs font-bold text-cyan-800 px-2">Quantité</label>
-                        <input id="inputName" class="w-full rounded-xl border border-white/10 bg-white px-4 py-3 text-sm text-slate-200 placeholder-slate-500 " placeholder="Quantité">
+                        <input id="inputQt" class="w-full rounded-xl border border-white/10 bg-white px-4 py-3 text-sm  placeholder-slate-500 " placeholder="Quantité">
                     </div>
 
                     <div class="flex flex-col justify-start gap-1 ">
                         <label class="text-xs font-bold text-cyan-800 px-2">Image (facultative)</label>
-                        <input id="inputLogo" class="w-full rounded-xl border border-white/10 bg-white px-4 py-3 text-sm text-slate-200 placeholder-slate-500 " placeholder= "Image">
+                        <input id="inputImg" class="w-full rounded-xl border border-white/10 bg-white px-4 py-3 text-sm  placeholder-slate-500 " placeholder= "Image">
                     </div>
 
                     <p id="modalErreur" class="text-sm hidden text-red-700"></p> 
@@ -161,7 +165,7 @@
                         <button id="cancelModal"  type="button" class="w-full rounded-xl border border-white/10 bg-white px-4 py-3 text-sm text-slate-200 placeholder-slate-500 " >
                                 <span class="block text-sm font-semibold text-cyan-800 cursor-pointer">Cancel</span>
                         </button>
-                        <button id="ajoutModal" type="button" class="w-full rounded-xl border border-white/10 bg-cyan-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 " >
+                        <button id="ajoutModal" type="submit" class="w-full rounded-xl border border-white/10 bg-cyan-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 " >
                             <span class="block text-sm font-semibold text-slate-200 cursor-pointer">Ajouter</span>
                         </button>
                     </div>
@@ -180,7 +184,7 @@
             <p class="text-sm text-slate-300">Chargement des chaînes...</p>
         </div>
 
-        <!-- Écran d'erreur : caché au départ -->
+        <!-- ecran d'erreur : caché au départ -->
         <div id="error" class=" fixed inset-0 z-50 hidden flex-col items-center justify-center gap-4 bg-slate-950/50 text-center">
             <p ><img src="img/antenna-svgrepo-com.svg" class="w-20 h-20"  alt=""></p>
             <p class="text-lg font-semibold text-white">Impossible de charger les chaînes</p>
