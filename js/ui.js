@@ -1,5 +1,26 @@
 let cards=document.getElementById("cards-plants");
+
+let kpiStock=document.getElementById("kpiStock");
+let kpiUnits=document.getElementById("kpiUnits");
+let KpiDh=document.getElementById("KpiDh");
+
 export function affichage(plants){
+
+    kpiStock.textContent=plants.length;
+
+    let totalQuantity=0;
+    plants.forEach((plant)=>{
+        totalQuantity += plant.quantity;
+        return plant.quantity;
+    })
+    kpiUnits.textContent=totalQuantity;
+
+    let prix=0;
+    plants.forEach((plant)=>{
+        prix +=plant.price;
+    })
+    KpiDh.textContent=`${prix} DH`;
+
     cards.innerHTML ="";
     plants.forEach( (plant)=>{
         let stockCritique ="";
@@ -39,3 +60,14 @@ export function affichage(plants){
     });
     
 }
+
+// const a = document.querySelectorAll("#plants-grid article");
+// console.log(a);
+
+// a.forEach(p=>{
+//     if(p.querySelector(".name").textContent.toLowerCase().includes("menthe")){
+//         console.log(p);
+//     }else{
+//         p.classList.add("hidden");
+//     }
+// })
