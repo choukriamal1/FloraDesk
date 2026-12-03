@@ -30,7 +30,7 @@ export function affichage(plants){
                             <button class="px-2 rounded-full border border-red text-xs text-green-700">+</button>
                         </div>
                         <div class="flex gap-2">
-                            <button class="flex-1  rounded-xl border border-emerald-900 py-2 px-1 text-xs">Modifier</button>
+                            <button data-id ="${plant.id}" class="btn-modifie flex-1  rounded-xl border border-emerald-900 py-2 px-1 text-xs cursor-pointer">Modifier</button>
                             <button class="flex-1 rounded-xl border border-red py-2 px-1 text-xs text-red-700">Supprimer</button>
                         </div>
                     </div>

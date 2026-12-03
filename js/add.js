@@ -1,6 +1,7 @@
 import { affichage } from "./ui.js";
-
 const btn= document.getElementById("openModal");
+const btnModify=document.querySelectorAll(".btn-modifie");
+
 const cancel = document.getElementById("cancelModal");
 const modal=document.getElementById("modal");
 const ajoutModal=document.getElementById("ajoutModal");
@@ -11,34 +12,37 @@ export function affichermodal(){
         modal.classList.add("flex");
     });
 };
-export function cancelModal(){
-    cancel.addEventListener("click", ()=>{
-        modal.classList.add("hidden");
-        modal.classList.remove("flex");
-        modal.querySelector("#formModal").reset();
-    });
-};
-
 const name = document.getElementById("inputName");
 const price = document.getElementById("inputPrix");
 const quantity = document.getElementById("inputQt");
 const error=document.getElementById("modalErreur");
+export function cancelModal(){
+    cancel.addEventListener("click", ()=>{
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        error.classList.add("hidden");
+        modal.querySelector("#formModal").reset();
+    });
+};
+
 
 let regexNom=/^[A-Za-z ]{3,30}$/;
 let regexPrice=/^[^-]\d{0,3}$/;
 let regexQuantity=/^[^-]\d{0,3}$/;
 export function stopSubmit(){
+    
     if(!regexNom.test(name.value.trim())){
         error.textContent = "Nom invalide entrez une chaine de caractère entre 3 a 30 lettres";
         error.classList.remove("hidden");
         ajoutModal.disabled=true;
     }
-    if(!regexPrice.test(price.value.trim())) {
+    else if(!regexPrice.test(price.value.trim())) {
         error.textContent = "prix positif de 3 chiffre";
         error.classList.remove("hidden");
         ajoutModal.disabled=true;
+
     } 
-    if(!regexQuantity.test(quantity.value.trim())){
+    else if(!regexQuantity.test(quantity.value.trim())){
         error.textContent = "quantité est un nbr entier";
         error.classList.remove("hidden");
         ajoutModal.disabled=true;
@@ -48,15 +52,18 @@ export function stopSubmit(){
     }
 }
 
+export function ajouter(plantes){
 
-const formModal =document.getElementById("formModal");
-formModal.addEventListener(("submit"), (e)=>{
+
+    const formModal =document.getElementById("formModal");
+    formModal.addEventListener(("submit"),async (e)=>{
     e.preventDefault();
     stopSubmit();
 
     if(ajoutModal.disabled){return;}
 
-    let plantes = JSON.parse(localStorage.getItem("data")) || [];
+    
+
    
     let plante = {
         id: Date.now(),
@@ -68,7 +75,9 @@ formModal.addEventListener(("submit"), (e)=>{
         quantity: Number(quantity.value.trim()),
         image: document.getElementById("inputImg").value.trim() || "images/favicon.jpg"
     };
+    // console.log(plante)
     plantes.push(plante);
+    console.log(plantes)
     localStorage.setItem("data", JSON.stringify(plantes));
     affichage(plantes);
     formModal.reset();
@@ -82,3 +91,14 @@ quantity.addEventListener("input", stopSubmit);
 // Soumission avec un nom vide, un prix négatif (-20) ou une quantité
 // invalide (abc) → blocage de la soumission avec messages d'erreur clairs en temps réel.
 
+}
+
+export function afficherModify(){
+    document.getElementById("cards-plants").addEventListener("click", (e) => {
+        const btn = e.target.closest(".btn-modifie");
+        if (!btn) return;
+        const id = btn.dataset.id;   // l'id de la plante à modifier
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+    });
+}
