@@ -13,7 +13,6 @@ export function searchPlant(plants){
 export function selectCategory(categories){
     const selectCat = document.getElementById("selectCat");
     selectCat.addEventListener("change", (e)=>{
-        
         const selected=categories.filter(function(category){
             return e.target.value === "Toutes" || category.category === e.target.value;
         });

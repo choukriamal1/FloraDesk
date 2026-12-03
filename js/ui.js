@@ -2,8 +2,12 @@ let cards=document.getElementById("cards-plants");
 export function affichage(plants){
     cards.innerHTML ="";
     plants.forEach( (plant)=>{
+        let stockCritique ="";
+        if(plant.quantity <=5 ){
+            stockCritique =`<span class="rounded bg-red-100 px-2 text-xs text-red-700">Stock critique</span>`;
+        }
         cards.innerHTML +=`
-            <div data-id ="${plant.id}" class="flex flex-col rounded-2xl border border-slate-200 shadow-xl transition hover:shadow-md">
+            <div data-id ="${plant.id}" class="flex flex-col rounded-2xl border border-slate-200 shadow-xl transition hover:shadow-md cursor-pointer">
                 <img src="${plant.image}" alt="${plant.name}" class="h-48 w-full object-cover rounded-t-xl">
                
                 <div class="p-4 flex flex-col gap-2">
@@ -12,7 +16,7 @@ export function affichage(plants){
                             <p class="text-cyan-800 font-bold">${plant.name}</p>
                             <p class="text-cyan-800 text-ms italic">${plant.scientificName}</p>
                         </div>
-                        <span class="rounded bg-red-100 px-2 text-xs text-red-700">Stock critique</span>
+                        ${stockCritique}
                     </div>
 
                     <p class="text-xs text-emerald-900 font-semibold">Categorie :${plant.category}</p>
@@ -26,8 +30,8 @@ export function affichage(plants){
                             <button class="px-2 rounded-full border border-red text-xs text-green-700">+</button>
                         </div>
                         <div class="flex gap-2">
-                            <button class="flex-1  rounded-xl border border-emerald-900 py-2 px-1 text-xs">Modifier</button>
-                            <button class="flex-1 rounded-xl border border-red py-2 px-1 text-xs text-red-700">Supprimer</button>
+                            <button data-id ="${plant.id}" class="btn-modifie flex-1  rounded-xl border border-emerald-900 py-2 px-1 text-xs cursor-pointer" >Modifier</button>
+                            <button data-id ="${plant.id}" class="btn-supp flex-1 rounded-xl border border-red py-2 px-1 text-xs text-red-700">Supprimer</button>
                         </div>
                     </div>
                 </div>
