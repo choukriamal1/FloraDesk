@@ -60,14 +60,3 @@ export function affichage(plants){
     });
     
 }
-
-// const a = document.querySelectorAll("#plants-grid article");
-// console.log(a);
-
-// a.forEach(p=>{
-//     if(p.querySelector(".name").textContent.toLowerCase().includes("menthe")){
-//         console.log(p);
-//     }else{
-//         p.classList.add("hidden");
-//     }
-// })

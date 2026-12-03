@@ -18,5 +18,31 @@ export function selectCategory(categories){
         });
         affichage(selected);
     });
+};
+
+export function triSort(plantes){
+    const tricroi =document.getElementById("selecttri");
+   
+    tricroi.addEventListener("change", (e)=>{
+        let tablePlantes=[...plantes];
+        if(e.target.value==="az"){
+            tablePlantes.sort((a,b)=>a.name.localeCompare(b.name));
+        }
+        else if(e.target.value==="za"){
+            tablePlantes.sort((a,b)=>b.name.localeCompare(a.name));
+        }
+        else if(e.target.value==="croissant"){
+            tablePlantes.sort((a,b)=>a.price - b.price);
+            console.log("croissant")
+        }
+        else if(e.target.value==="decroissant"){
+            tablePlantes.sort((a,b)=>b.price - a.price);
+        }
+        else if(e.target.value==="stock"){
+            tablePlantes.sort((a,b)=>a.quantity - b.quantity);
+        }
+        affichage(tablePlantes);
+    });
+    
 }
 

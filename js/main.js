@@ -1,6 +1,6 @@
 import { affichermodal, cancelModal,ajouter, afficherModify, Supprimer } from "./add.js";
 import {getData} from "./api.js"
-import { searchPlant, selectCategory } from "./search.js";
+import { searchPlant, selectCategory, triSort } from "./search.js";
 import { affichage } from "./ui.js";
 
 affichermodal()
@@ -14,6 +14,7 @@ const plantes= await getData();
 affichage(plantes);
 searchPlant(plantes);
 selectCategory(plantes);
+triSort(plantes);
 ajouter(plantes);
 
 // const data= JSON.parse(localStorage.getItem("data"))  || await getData();
