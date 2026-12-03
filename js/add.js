@@ -1,6 +1,5 @@
 import { affichage } from "./ui.js";
 const btn= document.getElementById("openModal");
-const btnModify=document.querySelectorAll(".btn-modifie");
 
 const cancel = document.getElementById("cancelModal");
 const modal=document.getElementById("modal");
@@ -81,6 +80,7 @@ export function ajouter(plantes){
     localStorage.setItem("data", JSON.stringify(plantes));
     affichage(plantes);
     formModal.reset();
+    modal.classList.add("hidden");
 });
 name.addEventListener("input", stopSubmit);
 price.addEventListener("input", stopSubmit);
@@ -92,13 +92,30 @@ quantity.addEventListener("input", stopSubmit);
 // invalide (abc) → blocage de la soumission avec messages d'erreur clairs en temps réel.
 
 }
-
+const carte = document.getElementById("cards-plants");
 export function afficherModify(){
-    document.getElementById("cards-plants").addEventListener("click", (e) => {
-        const btn = e.target.closest(".btn-modifie");
-        if (!btn) return;
-        const id = btn.dataset.id;   // l'id de la plante à modifier
-        modal.classList.remove("hidden");
-        modal.classList.add("flex");
+    carte.addEventListener("click", (e)=>{
+    const btnModify=e.target.closest(".btn-modifie");
+    if(!btnModify){
+        return;
+    }
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
     });
 }
+// export function Supprimer(){
+//     carte.addEventListener("click", (e)=>{
+//         const btnSupp=e.target.closest(".btn-supp");
+//         if(!btnSupp){
+//             return;
+//         }
+//         else{
+//             let msg = confirm(`Voulez vous bien supprimer cette carte:`);
+//             return msg;
+//         }
+//         if(!msg){
+//             return;
+//         }
+
+//     })
+// }

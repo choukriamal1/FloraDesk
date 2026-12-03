@@ -8,6 +8,7 @@ affichermodal()
 afficherModify()
 
 cancelModal()
+// Supprimer()
 
 const plantes= await getData();
 affichage(plantes);
