@@ -1,31 +1,37 @@
-import { affichermodal, cancelModal } from "./add.js";
-import {getData, dataMeteo} from "./api.js"
+import { affichermodal, cancelModal,ajouter, afficherModify, Supprimer } from "./add.js";
+import {getData} from "./api.js"
 import { searchPlant, selectCategory } from "./search.js";
 import { affichage } from "./ui.js";
 
 affichermodal()
+
+afficherModify()
+
 cancelModal()
- 
-const data= JSON.parse(localStorage.getItem("data"))  || await getData();
-console.log(data)
-const plantes= data.plants;
+Supprimer()
 
+const plantes= await getData();
 affichage(plantes);
+searchPlant(plantes);
+selectCategory(plantes);
+ajouter(plantes);
+
+// const data= JSON.parse(localStorage.getItem("data"))  || await getData();
+// console.log(data)
 
 
+// const meteo=await dataMeteo()
+// console.log(meteo);
 
+// let tabPlants=[];
+// async function init(){
+//     try {
+//         tabPlants=await getData();
+//         searchPlant(tabPlants);
+//         selectCategory(tabPlants);
+//         console.log("filtered done")
+//     }catch(error){
+//         console.error("Erreur de chargement",error);
+//     }
+// } init();
 
-const meteo=await dataMeteo()
-console.log(meteo);
-
-let tabPlants=[];
-async function init(){
-    try {
-        tabPlants=await getData();
-        searchPlant(tabPlants);
-        selectCategory(tabPlants);
-        console.log("filtered done")
-    }catch(error){
-        console.error("Erreur de chargement",error);
-    }
-} init();
