@@ -1,4 +1,4 @@
-import { affichermodal, cancelModal,ajouter, afficherModify } from "./add.js";
+import { affichermodal, cancelModal,ajouter, afficherModify, Supprimer } from "./add.js";
 import {getData} from "./api.js"
 import { searchPlant, selectCategory } from "./search.js";
 import { affichage } from "./ui.js";
@@ -8,7 +8,7 @@ affichermodal()
 afficherModify()
 
 cancelModal()
-// Supprimer()
+Supprimer()
 
 const plantes= await getData();
 affichage(plantes);

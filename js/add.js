@@ -103,19 +103,16 @@ export function afficherModify(){
     modal.classList.add("flex");
     });
 }
-// export function Supprimer(){
-//     carte.addEventListener("click", (e)=>{
-//         const btnSupp=e.target.closest(".btn-supp");
-//         if(!btnSupp){
-//             return;
-//         }
-//         else{
-//             let msg = confirm(`Voulez vous bien supprimer cette carte:`);
-//             return msg;
-//         }
-//         if(!msg){
-//             return;
-//         }
+export function Supprimer(){
+    carte.addEventListener("click", (e)=>{
+        const btnSupp=e.target.closest(".btn-supp");
+        if(!btnSupp){
+            return;
+        }
+        let msg = confirm(`Voulez vous bien supprimer cette carte:`);
+        if(!msg){
+            return;
+        }
 
-//     })
-// }
+    })
+}
