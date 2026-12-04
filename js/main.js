@@ -2,6 +2,7 @@ import { affichermodal, cancelModal,ajouter, afficherModify, Supprimer } from ".
 import {getData} from "./api.js"
 import { searchPlant, selectCategory, triSort } from "./search.js";
 import { affichage } from "./ui.js";
+import { getMeteo } from "./weather.js";
 
 affichermodal()
 
@@ -17,6 +18,9 @@ selectCategory(plantes);
 triSort(plantes);
 ajouter(plantes);
 
+
+getMeteo();
+// console.log(meteo);
 // const data= JSON.parse(localStorage.getItem("data"))  || await getData();
 // console.log(data)
 
