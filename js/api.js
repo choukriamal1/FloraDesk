@@ -5,7 +5,7 @@ export async function getData() {
         return sauvegarder;
     }
     try {
-        const res = await fetch("plants.json/plants.json");
+        const res = await fetch("plants/plants.json");
         if (!res.ok) {
             throw new Error("Erreur de chargement : " + res.status);
         }
