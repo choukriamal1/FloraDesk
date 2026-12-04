@@ -1,3 +1,4 @@
+import { getData } from "./api.js";
 import { affichage } from "./ui.js";
 const btn= document.getElementById("openModal");
 
@@ -14,6 +15,9 @@ export function affichermodal(){
 const name = document.getElementById("inputName");
 const price = document.getElementById("inputPrix");
 const quantity = document.getElementById("inputQt");
+const exposition=document.getElementById("inputExpo");
+const category= document.getElementById("inputCategory");
+const image= document.getElementById("inputImg");
 const error=document.getElementById("modalErreur");
 export function cancelModal(){
     cancel.addEventListener("click", ()=>{
@@ -29,9 +33,15 @@ let regexNom=/^[A-Za-z ]{3,30}$/;
 let regexPrice=/^[^-]\d{0,3}$/;
 let regexQuantity=/^[^-]\d{0,3}$/;
 export function stopSubmit(){
-    
-    if(!regexNom.test(name.value.trim())){
-        error.textContent = "Nom invalide entrez une chaine de caractère entre 3 a 30 lettres";
+
+
+    if( name.value.trim() ===""|| exposition.value.trim() ===""|| price.value.trim() ===""||  category.value ===""|| quantity.value.trim()===""){
+        error.textContent = "Il faut remplir les cases en premier";
+        error.classList.remove("hidden");
+        ajoutModal.disabled=true;
+    }
+    else if(!regexNom.test(name.value.trim())){
+        error.textContent = "Nom invalide: caractère entre 3 a 30 lettres";
         error.classList.remove("hidden");
         ajoutModal.disabled=true;
     }
@@ -47,6 +57,7 @@ export function stopSubmit(){
         ajoutModal.disabled=true;
     }
     else{
+        error.classList.add("hidden");
         ajoutModal.disabled=false;
     }
 }
@@ -62,8 +73,7 @@ export function ajouter(plantes){
     if(ajoutModal.disabled){return;}
 
     
-
-   
+    
     let plante = {
         id: Date.now(),
         scientificName: "",
@@ -72,7 +82,7 @@ export function ajouter(plantes){
         price: Number(price.value.trim()),
         category: document.getElementById("inputCategory").value,
         quantity: Number(quantity.value.trim()),
-        image: document.getElementById("inputImg").value.trim() || "images/favicon.jpg"
+        image:image.value.trim() || "images/favicon.jpg"
     };
     // console.log(plante)
     plantes.push(plante);
@@ -85,6 +95,8 @@ export function ajouter(plantes){
 name.addEventListener("input", stopSubmit);
 price.addEventListener("input", stopSubmit);
 quantity.addEventListener("input", stopSubmit);
+exposition.addEventListener("input", stopSubmit);
+category.addEventListener("change", stopSubmit);
 
 
 // nom, prix positif, quantité entière, URL image optionnelle
@@ -92,27 +104,48 @@ quantity.addEventListener("input", stopSubmit);
 // invalide (abc) → blocage de la soumission avec messages d'erreur clairs en temps réel.
 
 }
-const carte = document.getElementById("cards-plants");
-export function afficherModify(){
-    carte.addEventListener("click", (e)=>{
+const cartes = document.getElementById("cards-plants");
+export  function afficherModify(){
+    cartes.addEventListener("click", async (e)=>{
     const btnModify=e.target.closest(".btn-modifie");
+    let id= e.target.dataset.id;
     if(!btnModify){
         return;
     }
     modal.classList.remove("hidden");
     modal.classList.add("flex");
+    let plantes = await getData ();
+    let modifiedPlant = plantes.find((plant)=> plant.id === id)
+    if(!modifiedPlant){return ;}
+    name.value = modifiedPlant.name;
+    price.value = modifiedPlant.price;
+    quantity.value = modifiedPlant.quantity;
+    exposition.value= modifiedPlant.exposition;
+    category.value= modifiedPlant.category;
+    image.value= modifiedPlant.image;
     });
+    
 }
+
 export function Supprimer(){
-    carte.addEventListener("click", (e)=>{
+    cartes.addEventListener("click", async (e)=>{
         const btnSupp=e.target.closest(".btn-supp");
         if(!btnSupp){
             return;
         }
-        let msg = confirm(`Voulez vous bien supprimer cette carte:`);
+
+        let plantes = await getData ();
+        let msg = confirm(`Voulez vous bien supprimer cette carte ??`);
         if(!msg){
             return;
         }
-
+        let restePlantes = plantes.filter(plant => {
+            if(plant.id != btnSupp.dataset.id){
+                return plant;
+            }
+        });
+        localStorage.setItem("data",JSON.stringify(restePlantes));
+        affichage(restePlantes);
     })
 }
+//cloner ??

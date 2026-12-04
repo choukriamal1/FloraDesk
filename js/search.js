@@ -26,10 +26,10 @@ export function triSort(plantes){
     tricroi.addEventListener("change", (e)=>{
         let tablePlantes=[...plantes];
         if(e.target.value==="az"){
-            tablePlantes.sort((a,b)=>a.name.localeCompare(b.name));
+            tablePlantes.sort((a,b)=>a.name > b.name ? 1 : -1);
         }
         else if(e.target.value==="za"){
-            tablePlantes.sort((a,b)=>b.name.localeCompare(a.name));
+            tablePlantes.sort((a,b)=>a.name < b.name ? 1 : -1);
         }
         else if(e.target.value==="croissant"){
             tablePlantes.sort((a,b)=>a.price - b.price);
