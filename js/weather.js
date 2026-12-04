@@ -65,11 +65,51 @@ export async function getMeteo (){
     const temperature = dataMeteo.current_weather.temperature;
     const windSpeed = dataMeteo.current_weather.windspeed;
     const weathercode= dataMeteo.current_weather.weathercode;
+
+    const conseil = getConseil(weathercode);
+    document.getElementById("conseil").textContent = conseil;
+
+
     const [weatherCondition, weatherImage] = weatherCodeMap[weathercode];
 
     document.getElementById("villeName").innerText =` ${name}, ${country}`;
     document.getElementById("weather-image").src =`imgMeteo/${weatherImage}`;
     document.getElementById("temperature").innerText=`${temperature} °C` ;
     document.getElementById("WeatherCondition").innerText=weatherCondition;
-    document.getElementById("wind-speed").innerText=` ${windSpeed} km/h` ;
+    document.getElementById("wind-speed").innerText=` ${windSpeed} km/h`;
+}
+
+export function getConseil(weathercode) {
+
+    if (weathercode >= 0 && weathercode <= 3) {
+        return "Vérifiez l'humidité du sol et arrosez les plantes si nécessaire.";
+    }
+
+    else if (weathercode === 45 || weathercode === 48) {
+        return "Surveillez l'humidité des feuilles";
+    }
+
+    else if (weathercode >= 51 && weathercode <= 67) {
+        return "Pluie ou bruine : réduisez l'arrosage et vérifiez le drainage des pots";
+    }
+
+    else if (weathercode >= 71 && weathercode <= 77) {
+        return "Neige : protégez les plantes sensibles au froid";
+    }
+
+    else if (weathercode >= 80 && weathercode <= 82) {
+        return "Vérifiez que les pots ne retiennent pas trop d'eau";
+    }
+
+    else if (weathercode === 85 || weathercode === 86) {
+        return "Protégez les plantes fragiles et surveillez le froid";
+    }
+
+    else if (weathercode >= 95 && weathercode <= 99) {
+        return "Placez les plantes fragiles à l'abri";
+    }
+
+    else {
+        return "Aucun conseil disponible";
+    }
 }

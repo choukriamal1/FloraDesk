@@ -20,6 +20,7 @@ ajouter(plantes);
 
 
 getMeteo();
+const conseil = getConseil(weathercode);
 // console.log(meteo);
 // const data= JSON.parse(localStorage.getItem("data"))  || await getData();
 // console.log(data)
