@@ -5,7 +5,6 @@ const weatherCodeMap = {
     3: ["Overcast", "overcast.png"],
     45: ["Fog", "fog.png"],
     48: ["Depositing Rime Fog", "fog.png"],
-
     ///////////////////////////////
     51: ["Light Drizzle", "rain.png"],
     53: ["Moderate Drizzle", "rain.png"],
@@ -18,18 +17,15 @@ const weatherCodeMap = {
     66: ["Light Freezing Rain", "rain.png"],
     67: ["Dense Freezing Rain", "rain.png"],
     ////////////////////////////////////////
-
     71: ["Light Snow", "snow.png"],
     73: ["Moderate Snow", "snow.png"],
     75: ["Heavy Snow", "snow.png"],
     77: ["Snow Grains", "snow.png"],
-
     //////////////////////////////////////
     80: ["Slight Rain Showers", "rain.png"],
     81: ["Moderate Rain Showers", "rain.png"],
     82: ["Violent Rain Showers", "rain.png"],
     //////////////////////////////////////////
-
     85: ["Slight Snow Showers", "snow.png"],
     86: ["Heavy Snow Showers", "snow.png"],
     95: ["Thunderstorm", "thunderstorm.png"],
@@ -141,15 +137,12 @@ export async function getMeteo (ville){
         else if (weathercode >= 80 && weathercode <= 82) {
             return "Vérifiez que les pots ne retiennent pas trop d'eau";
         }
-
         else if (weathercode === 85 || weathercode === 86) {
             return "Protégez les plantes fragiles et surveillez le froid";
         }
-
         else if (weathercode >= 95 && weathercode <= 99) {
             return "Placez les plantes fragiles à l'abri";
         }
-
         else {
             return "Aucun conseil disponible";
         }
@@ -163,3 +156,5 @@ export async function getMeteo (ville){
 //spread vs rest
 //prix card one clickéc sommer avec card suivant clickée
 //filter
+
+//hosting let var 

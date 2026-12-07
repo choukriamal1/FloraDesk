@@ -127,7 +127,7 @@ export function ajouter(plantes) {
             image: image.value.trim() || "images/favicon.jpg"
         };
         // console.log(plante)
-        plantes.push(plante);
+        plantes.unshift(plante);
         }
         localStorage.setItem("data", JSON.stringify(plantes));
         

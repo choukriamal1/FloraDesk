@@ -22,6 +22,10 @@ export function affichage(plants){
     KpiDh.textContent=`${prix} DH`;
 
     cards.innerHTML ="";
+    if(plants.length==0){
+        cards.innerHTML =`<div>La plante est introuvable</div>`;
+        return ;
+    }
     plants.forEach( (plant)=>{
         let stockCritique ="";
         if(plant.quantity <=5 ){
@@ -38,10 +42,11 @@ export function affichage(plants){
                             <p class="text-cyan-800 text-ms italic">${plant.scientificName}</p>
                         </div>
                         ${stockCritique}
+                        ${plant.quantity > 0 ? '<p class="text-cyan-800 text-ms italic">Ventre</p>' : ""}
                     </div>
 
                     <p class="text-xs text-emerald-900 font-semibold">Categorie :${plant.category}</p>
-                    <p class="text-sm text-emerald-900 font-semibold">Quantité : <strong>${plant.quantity}</strong></p>
+                    <p class=" text-sm text-emerald-900 font-semibold">Quantité : <strong class="quantity">${plant.quantity} </strong></p>
                     <p class="text-sm text-emerald-900 font-semibold">Prix : <strong>${plant.price} DH</strong></p>
 
                     <div class="flex  gap-2">
