@@ -39,77 +39,127 @@ const weatherCodeMap = {
 
 const searchVille =document.getElementById("searchVille");
 const btnsearch =document.getElementById("searchbtn");
-btnsearch.addEventListener("click", getMeteo);
+const loadingEl = document.getElementById("loading");
 
-export async function getMeteo (){
-    const ville = searchVille.value.toUpperCase().trim();
-    console.log(ville);
+btnsearch.addEventListener("click",  (e) =>{
+    getMeteo(searchVille.value)
+    });
+    
 
-    const geoUrl=`https://geocoding-api.open-meteo.com/v1/search?name=${ville}`;
-    const response = await fetch(geoUrl);
-    const dataLongitud = await response.json();
-    console.log(dataLongitud);
-
-    const latitude = dataLongitud.results[0].latitude;
-    const longitude = dataLongitud.results[0].longitude;
-    const country = dataLongitud.results[0].country;
-    const name = dataLongitud.results[0].name;
-
-
-
-    const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
-    const responeMeteo = await fetch(weatherUrl);
-    const dataMeteo = await responeMeteo.json();
-    console.log(dataMeteo);
-
-    const temperature = dataMeteo.current_weather.temperature;
-    const windSpeed = dataMeteo.current_weather.windspeed;
-    const weathercode= dataMeteo.current_weather.weathercode;
-
-    const conseil = getConseil(weathercode);
-    document.getElementById("conseil").textContent = conseil;
-
-
-    const [weatherCondition, weatherImage] = weatherCodeMap[weathercode];
-
-    document.getElementById("villeName").innerText =` ${name}, ${country}`;
-    document.getElementById("weather-image").src =`imgMeteo/${weatherImage}`;
-    document.getElementById("temperature").innerText=`${temperature} °C` ;
-    document.getElementById("WeatherCondition").innerText=weatherCondition;
-    document.getElementById("wind-speed").innerText=` ${windSpeed} km/h`;
-}
-
-export function getConseil(weathercode) {
-
-    if (weathercode >= 0 && weathercode <= 3) {
-        return "Vérifiez l'humidité du sol et arrosez les plantes si nécessaire.";
+function viderMeteo(){
+    ["villeName", "temperature", "WeatherCondition", "wind-speed"].forEach((id)=>
+        {
+            document.getElementById(id).textContent="";
+        });
     }
 
-    else if (weathercode === 45 || weathercode === 48) {
-        return "Surveillez l'humidité des feuilles";
+export async function getMeteo (ville){
+    const conseilEl = document.getElementById("conseil");
+    const nomVille = ville.trim();
+
+    if (nomVille === "") {
+        conseilEl.textContent = "Veuillez saisir une ville";
+        conseilEl.classList.add("text-red-700", "bg-red-100");
+        return;
     }
 
-    else if (weathercode >= 51 && weathercode <= 67) {
-        return "Pluie ou bruine : réduisez l'arrosage et vérifiez le drainage des pots";
+    viderMeteo();
+    conseilEl.textContent = "";
+    conseilEl.classList.remove("text-red-700", "bg-red-100");
+    loadingEl.classList.remove("hidden");
+    try{
+        const geoUrl=`https://geocoding-api.open-meteo.com/v1/search?name=${nomVille}`;
+        const response = await fetch(geoUrl);
+        const dataLongitud = await response.json();
+        // console.log(dataLongitud);
+
+        if(!dataLongitud.results){
+            throw new Error("ville introuvable");
+        }
+
+        const latitude = dataLongitud.results[0].latitude;
+        const longitude = dataLongitud.results[0].longitude;
+        const country = dataLongitud.results[0].country;
+        const name = dataLongitud.results[0].name;
+
+
+
+        const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
+        const responeMeteo = await fetch(weatherUrl);
+        const dataMeteo = await responeMeteo.json();
+        console.log(dataMeteo);
+
+        const temperature = dataMeteo.current_weather.temperature;
+        const windSpeed = dataMeteo.current_weather.windspeed;
+        const weathercode= dataMeteo.current_weather.weathercode;
+
+        const conseil = getConseil(weathercode);
+        document.getElementById("conseil").textContent = conseil;
+
+
+        const [weatherCondition, weatherImage] = weatherCodeMap[weathercode];
+
+        document.getElementById("villeName").textContent   =` ${name}, ${country}`;
+        document.getElementById("weather-image").src =`imgMeteo/${weatherImage}`;
+        document.getElementById("temperature").textContent  =`${temperature} °C` ;
+        document.getElementById("WeatherCondition").textContent  =weatherCondition;
+        document.getElementById("wind-speed").textContent =` ${windSpeed} km/h`;
+    
+        localStorage.setItem("derniereVille", nomVille);
+    }catch(error){
+        if (error.message === "ville introuvable") {
+            conseilEl.textContent = "ville introuvable";
+            document.getElementById("weather-image").src =`images/Weather app icon.jpg`;
+        } else {
+            conseilEl.textContent = "Erreur réseau : vérifiez votre connexion";
+        }
+        conseilEl.classList.add("text-red-700", "bg-red-100");
+    }finally{
+        loadingEl.classList.add("hidden");
+    }
     }
 
-    else if (weathercode >= 71 && weathercode <= 77) {
-        return "Neige : protégez les plantes sensibles au froid";
+
+    export function getConseil(weathercode) {
+
+        if (weathercode >= 0 && weathercode <= 3) {
+            return "Vérifiez l'humidité du sol et arrosez les plantes si nécessaire";
+        }
+
+        else if (weathercode === 45 || weathercode === 48) {
+            return "Surveillez l'humidité des feuilles";
+        }
+
+        else if (weathercode >= 51 && weathercode <= 67) {
+            return "Pluie ou bruine : réduisez l'arrosage et vérifiez le drainage des pots";
+        }
+
+        else if (weathercode >= 71 && weathercode <= 77) {
+            return "Neige : protégez les plantes sensibles au froid";
+        }
+
+        else if (weathercode >= 80 && weathercode <= 82) {
+            return "Vérifiez que les pots ne retiennent pas trop d'eau";
+        }
+
+        else if (weathercode === 85 || weathercode === 86) {
+            return "Protégez les plantes fragiles et surveillez le froid";
+        }
+
+        else if (weathercode >= 95 && weathercode <= 99) {
+            return "Placez les plantes fragiles à l'abri";
+        }
+
+        else {
+            return "Aucun conseil disponible";
+        }
     }
 
-    else if (weathercode >= 80 && weathercode <= 82) {
-        return "Vérifiez que les pots ne retiennent pas trop d'eau";
-    }
-
-    else if (weathercode === 85 || weathercode === 86) {
-        return "Protégez les plantes fragiles et surveillez le froid";
-    }
-
-    else if (weathercode >= 95 && weathercode <= 99) {
-        return "Placez les plantes fragiles à l'abri";
-    }
-
-    else {
-        return "Aucun conseil disponible";
-    }
-}
+    
+//pull request 
+// add vs commit 
+//target vs current target
+//findindex vs find
+//spread vs rest
+//prix card one clickéc sommer avec card suivant clickée
+//filter
