@@ -8,8 +8,9 @@ const ajoutModal = document.getElementById("ajoutModal");
 
 export function affichermodal() {
     btn.addEventListener("click", () => {
+        idModif=null;
         modal.classList.remove("hidden");
-        btn.classList.add("bg-red");
+        // btn.classList.add("bg-red");
         modal.classList.add("flex");
     });
 };
@@ -20,9 +21,11 @@ const exposition = document.getElementById("inputExpo");
 const category = document.getElementById("inputCategory");
 const image = document.getElementById("inputImg");
 const error = document.getElementById("modalErreur");
+let idModif=null;
 
 export function cancelModal() {
     cancel.addEventListener("click", () => {
+        idModif=null;
         modal.classList.add("hidden");
         modal.classList.remove("flex");
         error.classList.add("hidden");
@@ -63,32 +66,76 @@ export function stopSubmit() {
         ajoutModal.disabled = false;
     }
 }
+const cartes = document.getElementById("cards-plants");
 
 export function ajouter(plantes) {
     const formModal = document.getElementById("formModal");
+
+    cartes.addEventListener("click", async (e)=>{
+        const btnModify=e.target.closest(".btn-modifie");
+        if(!btnModify){
+            return;
+        }
+        document.getElementById("p-modal").textContent = "Modifier une plante par ses propriété";
+        document.getElementById("renamebtn").textContent="Modifier";
+        const id = btnModify.dataset.id;
+
+        let modifiedPlant = plantes.find((plant)=> String(plant.id) === id);
+        if(!modifiedPlant){return ;}
+
+        idModif=modifiedPlant.id;
+
+        name.value = modifiedPlant.name;
+        price.value = modifiedPlant.price;
+        quantity.value = modifiedPlant.quantity;
+        exposition.value= modifiedPlant.exposition;
+        category.value= modifiedPlant.category;
+        image.value= modifiedPlant.image;
+
+        stopSubmit();
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+    });  
+
+
+
+
     formModal.addEventListener(("submit"), async (e) => {
         e.preventDefault();
         stopSubmit();
 
         if (ajoutModal.disabled) { return; }
 
+        if(idModif !== null){
+            const plant = plantes.find((p)=>p.id === idModif);
+            plant.name = name.value.trim();
+            plant.price =Number( price.value.trim());
+            plant.quantity = Number(quantity.value.trim());
+            plant.exposition = exposition.value.trim();
+            plant.category = category.value;
+            plant.image = image.value.trim() || "images/favicon.jpg";
+        }else{
+
         let plante = {
             id: Date.now(),
             scientificName: "",
             name: name.value.trim(),
-            exposition: document.getElementById("inputExpo").value.trim(),
+            exposition: exposition.value.trim(),
             price: Number(price.value.trim()),
-            category: document.getElementById("inputCategory").value,
+            category: category.value,
             quantity: Number(quantity.value.trim()),
             image: image.value.trim() || "images/favicon.jpg"
         };
         // console.log(plante)
         plantes.push(plante);
-        console.log(plantes)
+        }
         localStorage.setItem("data", JSON.stringify(plantes));
+        
         affichage(plantes);
+        idModif= null;
         formModal.reset();
         modal.classList.add("hidden");
+        modal.classList.remove("flex");
     });
     name.addEventListener("input", stopSubmit);
     price.addEventListener("input", stopSubmit);
