@@ -156,5 +156,9 @@ export async function getMeteo (ville){
 //spread vs rest
 //prix card one clickéc sommer avec card suivant clickée
 //filter
-
-//hosting let var 
+//http request / fetch 
+//hosting let var *
+//block scop global scoop
+//http request plusieurs fois 
+//promise all 
+//eventloop
