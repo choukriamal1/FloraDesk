@@ -1,14 +1,24 @@
 import { affichage } from "./ui.js";
 
+let results = []
+
 export function searchPlant(plants){
     const searchplant= document.getElementById("searchplant");
     searchplant.addEventListener("input", (e)=>{
-        const filtered=plants.filter(function(plant){
+        if(results.length == 0){
+            const filtered=plants.filter(function(plant){
+                return (plant.name).toUpperCase().includes(e.target.value.toUpperCase());
+            });
+            affichage(filtered)
+            return
+        }
+        const filtered= results.filter(function(plant){
             return (plant.name).toUpperCase().includes(e.target.value.toUpperCase());
         });
         affichage(filtered)
     });
 }; 
+
 
 export function selectCategory(categories){
     const selectCat = document.getElementById("selectCat");
@@ -16,6 +26,7 @@ export function selectCategory(categories){
         const selected=categories.filter(function(category){
             return e.target.value === "Toutes" || category.category === e.target.value;
         });
+        results = selected
         affichage(selected);
     });
 };
@@ -40,6 +51,9 @@ export function triSort(plantes){
         }
         else if(e.target.value==="stock"){
             tablePlantes.sort((a,b)=>a.quantity - b.quantity);
+        }
+        else if(e.target.value === "stock-plus"){
+            tablePlantes.sort((a,b)=> b.quantity -a.quantity);
         }
         affichage(tablePlantes);
     });
