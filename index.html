@@ -47,7 +47,7 @@
                 
                 <div class="flex  flex-col sm:flex-row  sm:items-center gap-3 sm:justify-between">
                     <div class="flex flex-1 flex-row justify-start shadow ">
-                        <img src="images/Weather app icon.jpg" class="w-16 h-16" alt="icon meteo">
+                        <img id="weather-image" src="images/Weather app icon.jpg" class="w-17 h-16 px-1" alt="icon meteo">
                         <p class="font-semibold py-6 text-shadow-green-700 text-xl">Météo<span id="villeName"></span></p>
                     </div>
                     <p id="Weather-condition" class="flex flex-1 font-semibold text-md text-cyan-800">Conditions :<span id="WeatherCondition"></span></p>
@@ -57,11 +57,12 @@
                 <!-- <div id="meteoInfo" class="flex flex-col gap-4"> -->
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-2 sm:p-5">
                             <p id="temperature" class="flex items-center gap-1 text-3xl font-bold text-emerald-900">°C</p>
-                            <img id="weather-image" class="w-15 h-15 ">
+                            
                             <p  class="flex items-center  font-semibold text-md text-cyan-800">Vent :<span id="wind-speed"></span></p>
                             <!-- <p id="eau" class="flex items-center gap-2 font-semibold text-md text-cyan-800">Précipitations :<span id="eau"></span></p> -->
                             
                     </div>
+                    <p id="loading" class="hidden text-sm font-semibold text-cyan-800 p-2">Chargement de la météo...</p>
                     <div class="flex items-start gap-3 rounded-xl bg-green-100/60 p-3">
                                 <p id="conseil" class="font-semibold text-cyan-800">Conseil</p>
                             </div>
@@ -111,7 +112,7 @@
                 <form id="formModal" class="w-full py-8 max-w-2xl flex flex-col justify-center items-center bg-green-100/70 border border-blue-950  rounded-md ">
                     <div class="flex flex-row justify-center items-center  gap-2 bg-white lg:rounded-2xl md:rounded-2xl h-14 lg:px-3  md:px-3  mb-3">
                         <img src="images/Cozy Reminders App Icon.jpg" class="h-14 w-14 rounded-lg ">
-                        <p class="text-cyan-800 font-semibold">Ajouter une plante par ses propriété</p>
+                        <p id="p-modal" class="text-cyan-800 font-semibold">Ajouter une plante par ses propriété</p>
                     </div>
                     
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -160,7 +161,7 @@
                                 <span class="block text-sm font-semibold text-cyan-800 cursor-pointer">Cancel</span>
                         </button>
                         <button id="ajoutModal" type="submit" class="w-full rounded-xl border border-white/10 bg-cyan-800 px-4 py-3 text-sm text-slate-200 placeholder-slate-500 " >
-                            <span class="block text-sm font-semibold text-slate-200 cursor-pointer">Ajouter</span>
+                            <span id ="renamebtn" class="block text-sm font-semibold text-slate-200 cursor-pointer">Ajouter</span>
                         </button>
                     </div>
                 </div>
@@ -171,23 +172,8 @@
             
      
 
-        </main>
+        </main>        
 
-        <div id="loading" class="fixed inset-0 z-50 hidden flex-col items-center justify-center gap-4 bg-slate-950">
-            <div class="h-12 w-12 animate-spin rounded-full border-4 border-white/10 border-t-indigo-500"></div>
-            <p class="text-sm text-slate-300">Chargement des chaînes...</p>
-        </div>
-
-        <!-- ecran d'erreur : caché au départ -->
-        <div id="error" class=" fixed inset-0 z-50 hidden flex-col items-center justify-center gap-4 bg-slate-950/50 text-center">
-            <!-- <p ><img src="img/antenna-svgrepo-com.svg" class="w-20 h-20"  alt=""></p>
-            <p class="text-lg font-semibold text-white">Impossible de charger les chaînes</p>
-            <p class="text-sm text-slate-400">Vérifiez votre connexion internet.</p> -->
-            <button id="retry" type="button" class="rounded-xl bg-indigo-500 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-400">
-                Réessayer
-            </button>
-        </div>
-               
 
     </body>
 </html>
