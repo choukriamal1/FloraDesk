@@ -6,6 +6,9 @@ let KpiDh=document.getElementById("KpiDh");
 
 export function affichage(plants){
 
+    
+
+    
     kpiStock.textContent=plants.length;
 
     let totalQuantity=0;
@@ -26,7 +29,16 @@ export function affichage(plants){
         cards.innerHTML =`<div>La plante est introuvable</div>`;
         return ;
     }
+
     plants.forEach( (plant)=>{
+
+
+
+
+
+
+
+
         let stockCritique ="";
         if(plant.quantity <=5 ){
             stockCritique =`<span class="rounded bg-red-100 px-2 text-xs text-red-700">Stock critique</span>`;
@@ -41,9 +53,8 @@ export function affichage(plants){
                             <p class="text-cyan-800 font-bold">${plant.name}</p>
                             <p class="text-cyan-800 text-ms italic">${plant.scientificName}</p>
                         </div>
-                        ${stockCritique}
-                        ${plant.quantity > 0 ? '<p class="text-cyan-800 text-ms italic">Ventre</p>' : ""}
-                    </div>
+                        ${stockCritique}                    
+                        </div>
 
                     <p class="text-xs text-emerald-900 font-semibold">Categorie :${plant.category}</p>
                     <p class=" text-sm text-emerald-900 font-semibold">Quantité : <strong class="quantity">${plant.quantity} </strong></p>
@@ -55,15 +66,23 @@ export function affichage(plants){
                             <button data-id ="${plant.id}" class="btn-modifie flex-1  rounded-xl border border-emerald-900 py-2 px-1 text-xs cursor-pointer" >Modifier</button>
                             <button data-id ="${plant.id}" class="btn-supp flex-1 rounded-xl border border-red py-2 px-1 text-xs text-red-700">Supprimer</button>
                         </div>
+
                     </div>
                 </div>
             </div>`;
     });
-    
+};
+
+
+
+export function color(plants){
+
+    const filtered = plants.filter((plant)=> plant.category==="Aromatique");
+    filtered.forEach((plant)=> {
+        plant.classList.add("bg-red");
+    });
 }
 
-// <div class="flex px-6 py-1 gap-2 rounded-xl border border-red ">
-//                             <button class="px-2 rounded-full border border-red text-xs text-red-700">-</button>
-//                             <span>1</span>
-//                             <button class="px-2 rounded-full border border-red text-xs text-green-700">+</button>
-//                         </div>
+
+
+

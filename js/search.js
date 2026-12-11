@@ -2,24 +2,6 @@ import { affichage } from "./ui.js";
 
 let results = []
 
-export function searchPlant(plants){
-    const searchplant= document.getElementById("searchplant");
-    searchplant.addEventListener("input", (e)=>{
-        if(results.length == 0){
-            const filtered=plants.filter(function(plant){
-                return (plant.name).toUpperCase().includes(e.target.value.toUpperCase());
-            });
-            affichage(filtered)
-            return
-        }
-        const filtered= results.filter(function(plant){
-            return (plant.name).toUpperCase().includes(e.target.value.toUpperCase());
-        });
-        affichage(filtered)
-    });
-}; 
-
-
 export function selectCategory(categories){
     const selectCat = document.getElementById("selectCat");
     selectCat.addEventListener("change", (e)=>{
@@ -31,11 +13,32 @@ export function selectCategory(categories){
     });
 };
 
+
+export function searchPlant(plants){
+    const searchplant= document.getElementById("searchplant");
+    searchplant.addEventListener("input", (e)=>{
+        if(results.length ==0){
+            const filtered= plants.filter(function(plant){
+            return (plant.name).toUpperCase().includes(e.target.value.toUpperCase());
+        });
+        affichage(filtered)
+        }else{
+             const filtered= results.filter(function(plant){
+            return (plant.name).toUpperCase().includes(e.target.value.toUpperCase());
+        });
+        affichage(filtered)
+        }
+        
+    });
+}; 
+
+
+
 export function triSort(plantes){
     const tricroi =document.getElementById("selecttri");
    
     tricroi.addEventListener("change", (e)=>{
-        let tablePlantes=[...plantes];
+        let tablePlantes =[...plantes];
         if(e.target.value==="az"){
             tablePlantes.sort((a,b)=>a.name > b.name ? 1 : -1);
         }
