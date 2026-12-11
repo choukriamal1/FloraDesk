@@ -83,7 +83,7 @@ export async function getMeteo (ville){
         const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
         const responeMeteo = await fetch(weatherUrl);
         const dataMeteo = await responeMeteo.json();
-        console.log(dataMeteo);
+        // console.log(dataMeteo);
 
         const temperature = dataMeteo.current_weather.temperature;
         const windSpeed = dataMeteo.current_weather.windspeed;
@@ -148,17 +148,3 @@ export async function getMeteo (ville){
         }
     }
 
-    
-//pull request 
-// add vs commit 
-//target vs current target
-//findindex vs find
-//spread vs rest
-//prix card one clickéc sommer avec card suivant clickée
-//filter
-//http request / fetch 
-//hosting let var *
-//block scop global scoop
-//http request plusieurs fois 
-//promise all 
-//eventloop
