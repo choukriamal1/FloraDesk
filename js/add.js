@@ -10,7 +10,6 @@ export function affichermodal() {
     btn.addEventListener("click", () => {
         idModif=null;
         modal.classList.remove("hidden");
-        // btn.classList.add("bg-red");
         modal.classList.add("flex");
     });
 };
@@ -80,7 +79,7 @@ export function ajouter(plantes) {
         document.getElementById("renamebtn").textContent="Modifier";
         const id = btnModify.dataset.id;
 
-        let modifiedPlant = plantes.find((plant)=> String(plant.id) === id);
+        let modifiedPlant = plantes.find((plant)=> (plant.id) === id);
         if(!modifiedPlant){return ;}
 
         idModif=modifiedPlant.id;
@@ -96,8 +95,6 @@ export function ajouter(plantes) {
         modal.classList.remove("hidden");
         modal.classList.add("flex");
     });  
-
-
 
 
     formModal.addEventListener(("submit"), async (e) => {
@@ -142,14 +139,7 @@ export function ajouter(plantes) {
     quantity.addEventListener("input", stopSubmit);
     exposition.addEventListener("input", stopSubmit);
     category.addEventListener("change", stopSubmit);
-
-
-    // nom, prix positif, quantité entière, URL image optionnelle
-    // Soumission avec un nom vide, un prix négatif (-20) ou une quantité
-    // invalide (abc) → blocage de la soumission avec messages d'erreur clairs en temps réel.
-
 }
 
 
 
-//cloner ??
